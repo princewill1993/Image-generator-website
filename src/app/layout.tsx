@@ -1,8 +1,13 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import { config } from "@fortawesome/fontawesome-svg-core";
+import "@fortawesome/fontawesome-svg-core/styles.css";
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
+import Footer from "@/components/Footer";
+import Features from "@/components/Features";
+
+config.autoAddCss = false;
 
 export const metadata: Metadata = {
   title: "Image generator website",
@@ -16,9 +21,11 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body>
+      <body className="border border-gray-200 md:mx-30 overflow-x-hidden">
         <Navbar />
         <Hero />
+        <Features />
+        <Footer />
         {children}
       </body>
     </html>
